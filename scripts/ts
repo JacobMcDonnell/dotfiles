@@ -1,6 +1,8 @@
 #!/bin/sh
 
-FILE=$(igrep -fls "$(gum input --placeholder 'Search Pattern')" | awk 'BEGIN{FS=":"} {print "+"$2 " " $1}')
+pattern="${1:-$(gum input --placeholder 'Search Pattern')}"
+
+FILE=$(igrep -fls "$pattern" | awk 'BEGIN{FS=":"} {print "+"$2 " " $1}')
 
 if test -n "$FILE"; then
     "$EDITOR" $FILE
