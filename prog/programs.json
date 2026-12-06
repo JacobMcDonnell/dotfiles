@@ -10,7 +10,11 @@
         },
         "Debian" : {
             "program" : "sudo",
-            "args" : [ "apt", "install", "-y"]
+            "args" : [ "apt", "install", "-y" ]
+        },
+        "FreeBSD" : {
+            "program" : "doas",
+            "args" : [ "pkg", "install", "-y" ]
         }
     },
     "programs" : [
@@ -49,6 +53,18 @@
             "Fedora" : "tre",
             "Debian" : "libtre-dev",
             "Darwin" : "tre"
+        },
+        {
+            "default" : "kitty"
+        },
+        {
+            "FreeBSD" : "xlibre"
+        },
+        {
+            "FreeBSD" : "windowmaker"
+        },
+        {
+            "FreeBSD" : "wmakerconf"
         }
     ],
     "vcs" : {
@@ -73,17 +89,6 @@
             "dir" : "plan9port",
             "command" : [
                 { "program" : "./INSTALL", "args": [] }
-            ]
-        },
-        {
-            "type" : "git",
-            "target" : "$HOME/Downloads",
-            "repo" : "https://github.com/martanne/vis.git",
-            "dir" : "vis",
-            "command" : [
-                { "program" : "./configure", "args" : [ "--prefix=/opt/vis", "--disable-lpeg-static" ] },
-                { "program" : "make", "args" : [] },
-                { "program" : "sudo", "args" : [ "make", "install" ] }
             ]
         },
         {
