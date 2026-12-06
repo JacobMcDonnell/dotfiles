@@ -94,14 +94,21 @@
         {
             "type" : "go",
             "target" : "/tmp",
-            "repo" : "mcdonnell.dev/sizeof@latest",
+            "repo" : "mcdonnell.dev/util/sizeof@latest",
             "dir" : "/tmp",
             "command" : []
         },
         {
             "type" : "go",
             "target" : "/tmp",
-            "repo" : "mcdonnell.dev/ntp-ping/cmd/ntp-ping@latest",
+            "repo" : "mcdonnell.dev/util/ntp-ping/cmd/ntp-ping@latest",
+            "dir" : "/tmp",
+            "command" : []
+        },
+        {
+            "type" : "go",
+            "target" : "/tmp",
+            "repo" : "mcdonnell.dev/util/timeclock@latest",
             "dir" : "/tmp",
             "command" : []
         },
