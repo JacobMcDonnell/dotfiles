@@ -16,11 +16,10 @@ cd "$target/dotfiles" || exit 1
 
 log "Copying Scripts"
 
-if [ "$(uname -s)" = "Darwin" ]; then
-    scripts="$(find ./scripts -maxdepth 1 -mindepth 1 -perm +111 -type f)"
-else
-    scripts="$(find ./scripts -maxdepth 1 -mindepth 1 -executable -type f)"
-fi
+case "$(uname -s)" in
+    Darwin|FreeBSD) scripts="$(find ./scripts -maxdepth 1 -mindepth 1 -perm +111 -type f)" ;;
+    Linux) scripts="$(find ./scripts -maxdepth 1 -mindepth 1 -executable -type f)" ;;
+esac
 
 for script in $scripts; do
     log "$script"
